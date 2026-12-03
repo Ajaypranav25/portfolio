@@ -1,7 +1,103 @@
 import { cloneElement } from 'react'
 
 // Tiny "app preview" artworks for each node, drawn in SVG so they stay crisp at any size.
+// Pseudo-random but stable bar heights for the Hindsight strip chart
+const HINDSIGHT_BARS = [6, 9, 4, 11, 7, 13, 5, 10, 8, 12, 6, 9, 4, 7]
+const LIEFS_BARS = [5, 11, 17, 23, 29]
+const WALLE_HOT = { col: 5, row: 2 }
+
 const arts = {
+  hindsight: (
+    <svg viewBox="0 0 64 40" className="h-full w-full">
+      <rect width="64" height="40" fill="#0c0a1a" />
+      {[[6, 16], [6, 12], [6, 19]].map(([x, w], i) => (
+        <rect key={i} x={x} y={5 + i * 4} width={w} height="1.8" rx=".9" fill="#a78bfa" fillOpacity={0.75 - i * 0.2} />
+      ))}
+      {HINDSIGHT_BARS.map((h, i) => {
+        const x = 5 + i * 4
+        return <rect key={x} x={x} y={35 - h} width="2.6" height={h} rx=".6" fill={x < 38 ? '#7c3aed' : '#3f3f46'} />
+      })}
+      <line x1="38.5" x2="38.5" y1="4" y2="36" stroke="#f43f5e" strokeWidth="1.4" />
+      <circle cx="38.5" cy="4" r="2" fill="#f43f5e" />
+      <path d="M50 9 H42.5 M45 6.5 L42.5 9 L45 11.5" fill="none" stroke="#fafafa" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  maggicl: (
+    <svg viewBox="0 0 64 40" className="h-full w-full">
+      <rect width="64" height="40" fill="#1c1714" />
+      {[18, 12, 20, 9, 16, 14, 19, 11, 17, 13, 20].map((w, i) => (
+        <rect key={i} x="5" y={5 + i * 2.8} width={w} height="1.3" rx=".65" fill="#a8a29e" fillOpacity=".45" />
+      ))}
+      <path d="M29 20 H36 M33.5 17.5 L36 20 L33.5 22.5" fill="none" stroke="#d97757" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="40" y="15" width="18" height="2.2" rx="1.1" fill="#d97757" />
+      <rect x="40" y="19.5" width="13" height="2.2" rx="1.1" fill="#fafaf9" fillOpacity=".85" />
+      <rect x="40" y="24" width="15" height="2.2" rx="1.1" fill="#fafaf9" fillOpacity=".5" />
+    </svg>
+  ),
+  liefs: (
+    <svg viewBox="0 0 64 40" className="h-full w-full">
+      <rect width="64" height="40" fill="#0b1020" />
+      {[10, 18, 26].map((y) => (
+        <line key={y} x1="4" x2="60" y1={y} y2={y} stroke="#fff" strokeOpacity=".06" strokeWidth=".6" />
+      ))}
+      {LIEFS_BARS.map((h, i) => (
+        <rect key={i} x={8 + i * 11} y={34 - h} width="7" height={h} rx="1" fill="#38bdf8" fillOpacity={0.35 + i * 0.16} />
+      ))}
+      <line x1="4" x2="60" y1="34.5" y2="34.5" stroke="#fff" strokeOpacity=".25" strokeWidth=".6" />
+    </svg>
+  ),
+  walle: (
+    <svg viewBox="0 0 64 40" className="h-full w-full">
+      <rect width="64" height="40" fill="#1c1408" />
+      {Array.from({ length: 40 }, (_, k) => {
+        const col = k % 8
+        const row = Math.floor(k / 8)
+        const d = Math.hypot(col - WALLE_HOT.col, row - WALLE_HOT.row)
+        return (
+          <rect key={k} x={4 + col * 7} y={2.5 + row * 7} width="6" height="6" rx="1" fill="#f59e0b" fillOpacity={Math.max(0.06, 1 - d / 3.5)} />
+        )
+      })}
+      <path d="M7 35 C 18 33, 24 22, 42.5 17.5" fill="none" stroke="#fafafa" strokeWidth=".9" strokeDasharray="1.2 1.6" />
+      <circle cx="42.5" cy="17.5" r="1.8" fill="#fafafa" />
+    </svg>
+  ),
+  driftwatch: (
+    <svg viewBox="0 0 64 40" className="h-full w-full">
+      <rect width="64" height="40" fill="#0f172a" />
+      {[5, 34].map((x) => (
+        <rect key={x} x={x} y="5" width="25" height="30" rx="2" fill="#1e293b" stroke="#334155" strokeWidth=".6" />
+      ))}
+      {[10, 14, 18, 22, 26, 30].map((y, i) => (
+        <g key={y}>
+          <rect x="8" y={y} width={[18, 14, 19, 12, 16, 10][i]} height="1.6" rx=".8" fill={i === 2 ? '#f87171' : '#64748b'} />
+          <rect x="37" y={y} width={[18, 14, 15, 12, 16, 10][i]} height="1.6" rx=".8" fill={i === 2 ? '#2dd4bf' : '#64748b'} />
+        </g>
+      ))}
+    </svg>
+  ),
+  origins: (
+    <svg viewBox="0 0 64 40" className="h-full w-full">
+      <defs>
+        <radialGradient id="og" cx="0.38" cy="0.5" r="0.55">
+          <stop offset="0" stopColor="#fff7ed" />
+          <stop offset="0.18" stopColor="#fbbf24" />
+          <stop offset="0.45" stopColor="#7c3aed" stopOpacity=".75" />
+          <stop offset="1" stopColor="#000" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="64" height="40" fill="#030305" />
+      <rect width="64" height="40" fill="url(#og)" />
+      {[[50, 6], [57, 14], [46, 31], [58, 33], [8, 7], [6, 33], [53, 23], [31, 4]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r=".7" fill="#fff" fillOpacity=".8" />
+      ))}
+    </svg>
+  ),
+  code: (
+    <svg viewBox="0 0 64 40" className="h-full w-full">
+      <rect width="64" height="40" fill="#27272a" />
+      <path d="M24 13 L16 20 L24 27 M40 13 L48 20 L40 27 M35 10 L29 30" fill="none" stroke="#e4e4e7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
   algotrader: (
     <svg viewBox="0 0 64 40" className="h-full w-full">
       <rect width="64" height="40" fill="#0f1411" />

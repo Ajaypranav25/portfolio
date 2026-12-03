@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue } from 'framer-motion'
 import FloatingNode from './FloatingNode'
 import Portrait from './Portrait'
-import { projects } from '../data/projects'
+import { featuredProjects } from '../data/projects'
 import { profile } from '../data/profile'
 
 const readmeNode = { id: 'readme', label: 'readme.txt', thumb: 'readme', pos: { x: 86, y: 51 } }
@@ -61,9 +61,9 @@ export default function Canvas({ onOpenProject, onOpenPanel }) {
         transition={{ delay: 1.1, duration: 1 }}
         className="pointer-events-none absolute bottom-8 left-8 hidden max-w-[240px] lg:block"
       >
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">Portfolio — Vol. 01</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">Portfolio — Vol. 02</p>
         <p className="mt-2 font-serif text-2xl leading-tight text-white/85">
-          Full-stack engineer building with <span className="italic">applied AI</span>.
+          Building languages, LLM engines and <span className="italic">tools for agents</span>.
         </p>
       </motion.div>
       <motion.p
@@ -76,7 +76,7 @@ export default function Canvas({ onOpenProject, onOpenPanel }) {
       </motion.p>
 
       {/* Scattered nodes */}
-      {projects.map((p, i) => (
+      {featuredProjects.map((p, i) => (
         <FloatingNode
           key={p.id}
           index={i}
@@ -88,7 +88,7 @@ export default function Canvas({ onOpenProject, onOpenPanel }) {
         />
       ))}
       <FloatingNode
-        index={projects.length}
+        index={featuredProjects.length}
         label={readmeNode.label}
         thumb={readmeNode.thumb}
         pos={readmeNode.pos}
@@ -96,6 +96,21 @@ export default function Canvas({ onOpenProject, onOpenPanel }) {
         onOpen={() => onOpenPanel('about')}
       />
     </main>
+  )
+}
+
+export function StatusPill({ className = '' }) {
+  return (
+    <a
+      href={`mailto:${profile.email}`}
+      className={`inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium text-emerald-100/90 backdrop-blur-md transition hover:bg-emerald-400/20 ${className}`}
+    >
+      <span className="relative flex h-2 w-2">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+      </span>
+      {profile.status}
+    </a>
   )
 }
 
@@ -114,6 +129,7 @@ function TopBar() {
       className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-4 text-xs text-white/60"
     >
       <span className="font-medium tracking-wide text-white/80">{profile.shortName}</span>
+      <StatusPill />
       <span className="font-mono">
         {now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}{' '}
         {now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}

@@ -72,7 +72,7 @@ export default function ProjectsExplorer({ win, onOpenProject }) {
               {additionalProjects.map((p) => (
                 <a
                   key={p.id}
-                  href={profile.links.github}
+                  href={p.href ?? profile.links.github}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-4 bg-black/10 px-4 py-3 transition hover:bg-white/5"

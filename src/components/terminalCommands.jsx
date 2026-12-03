@@ -117,7 +117,7 @@ export const COMMANDS = {
     desc: 'who is this?',
     run: () => (
       <p>
-        <span className="text-white">{profile.name}</span> <Dim>— CSE undergrad at {profile.education.school}, building full-stack apps with applied AI.</Dim>
+        <span className="text-white">{profile.name}</span> <Dim>— CSE undergrad at {profile.education.school}, building languages, LLM engines and tools for coding agents. {profile.status}.</Dim>
       </p>
     ),
   },
@@ -285,12 +285,13 @@ export const COMMANDS = {
         <Rows
           rows={[
             [<Accent key="u">ajay@vit</Accent>, ''],
-            ['os', 'PortfolioOS 1.0'],
+            ['os', 'PortfolioOS 2.0'],
+            ['status', profile.status],
             ['host', profile.education.school],
             ['uptime', `${new Date().getFullYear() - 2025} yr into ${profile.education.years}`],
             ['shell', 'zsh (in a browser)'],
             ['stack', profile.skills.slice(0, 5).join(', ')],
-            ['projects', `${projects.length} featured, ${additionalProjects.length} more`],
+            ['projects', `${projects.length} in depth, ${additionalProjects.length} more`],
           ]}
         />
       </div>

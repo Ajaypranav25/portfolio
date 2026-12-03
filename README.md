@@ -10,8 +10,8 @@ npm run build    # outputs dist/
 
 ## Personalise
 
-- `src/data/profile.js` holds your name, email, links (including the **LinkedIn URL**, which is still a placeholder) and asset paths.
-- `src/data/projects.js` holds the project content and each node's position on the canvas (`pos`, in % of the viewport).
+- `src/data/profile.js` holds your name, email, links and asset paths.
+- `src/data/projects.js` holds the project content; projects with `featured: true` float on the canvas at `pos` (in % of the viewport).
 - `public/portrait.jpg` is optional. Add a monochrome portrait and it replaces the generated silhouette automatically.
 - `public/resume.pdf` is used by the Resume window's download and open buttons.
 
