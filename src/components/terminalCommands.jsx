@@ -117,7 +117,7 @@ export const COMMANDS = {
     desc: 'who is this?',
     run: () => (
       <p>
-        <span className="text-white">{profile.name}</span> <Dim>— CSE undergrad at {profile.education.school}, building languages, LLM engines and tools for coding agents. {profile.status}.</Dim>
+        <span className="text-white">{profile.name}</span> <Dim>— CSE undergrad at {profile.education.school}, building languages, LLM engines and tools for coding agents.</Dim>
       </p>
     ),
   },
@@ -286,7 +286,6 @@ export const COMMANDS = {
           rows={[
             [<Accent key="u">ajay@vit</Accent>, ''],
             ['os', 'PortfolioOS 2.0'],
-            ['status', profile.status],
             ['host', profile.education.school],
             ['uptime', `${new Date().getFullYear() - 2025} yr into ${profile.education.years}`],
             ['shell', 'zsh (in a browser)'],

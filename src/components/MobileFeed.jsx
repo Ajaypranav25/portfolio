@@ -2,7 +2,6 @@ import { motion, useMotionValue } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import Portrait from './Portrait'
 import Thumbnail from './Thumbnail'
-import { StatusPill } from './Canvas'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
 
@@ -27,7 +26,6 @@ export default function MobileFeed({ onOpenProject }) {
           <div className="grain" />
         </div>
         <div className="absolute inset-x-5 bottom-4">
-          <StatusPill className="mb-3" />
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/45">Portfolio — Vol. 02</p>
           <p className="mt-2 font-serif text-3xl leading-tight text-white">
             {profile.name.split(' ').slice(0, 2).join(' ')}, building languages, LLM engines and <span className="italic">tools for agents</span>.

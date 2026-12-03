@@ -99,21 +99,6 @@ export default function Canvas({ onOpenProject, onOpenPanel }) {
   )
 }
 
-export function StatusPill({ className = '' }) {
-  return (
-    <a
-      href={`mailto:${profile.email}`}
-      className={`inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium text-emerald-100/90 backdrop-blur-md transition hover:bg-emerald-400/20 ${className}`}
-    >
-      <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-      </span>
-      {profile.status}
-    </a>
-  )
-}
-
 function TopBar() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
@@ -129,7 +114,6 @@ function TopBar() {
       className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-4 text-xs text-white/60"
     >
       <span className="font-medium tracking-wide text-white/80">{profile.shortName}</span>
-      <StatusPill />
       <span className="font-mono">
         {now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}{' '}
         {now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}

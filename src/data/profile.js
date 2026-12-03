@@ -3,7 +3,6 @@ export const profile = {
   shortName: 'Ajay Pranav',
   handle: 'ajaypranav25',
   email: 'ajaypranav25@gmail.com',
-  status: 'Open to remote internships',
   education: {
     degree: 'B.Tech, Computer Science & Engineering',
     school: 'VIT Vellore',
